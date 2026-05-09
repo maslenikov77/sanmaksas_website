@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lochquarry Outdoor Centre</title>
+    <link rel="stylesheet" href="styles/mystyle.css">
+    <link rel="stylesheet" href="styles/sydeNav.css">
+</head>
+
+<body>
+
+    <!-- Burger button (mobile) — ОДИН раз -->
+    <button id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ground.html">Ground</a></li>
+            <li><a href="water.html">Water</a></li>
+            <li><a href="about.html">About Us</a></li>
+
+            <li>
+                <form id="searchForm" action="https://www.google.com/search" method="GET" target="_blank">
+                    <input type="text" id="searchInput" name="q" placeholder="Enter your query..." required>
+                    <button type="submit">🔎 Search</button>
+                </form>
+            </li>
+
+            <li><span id="dateTimeDisplay"></span></li>
+
+            <li>
+                <a href="https://www.visitscotland.com/" target="_blank" style="color: #00ffc3; font-weight: normal;">
+                    Visit Scotland →
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Lochquarry Logo">
+            </div>
+
+            <section class="description">
+                <h1>Welcome to Lochquarry Outdoor Centre!</h1>
+            </section>
+        </header>
+
+        <section class="description">
+            <h2>Photos from our events</h2>
+
+            <div class="photo-strip">
+                <img src="images/activities/rope/abseiling_1.jpg" alt="abseiling 1" class="zoomable">
+                <img src="images/activities/rope/abseiling_2.jpg" alt="abseiling 2" class="zoomable">
+                <img src="images/activities/rope/climbing_1.jpg" alt="climbing" class="zoomable">
+                <img src="images/activities/rope/climbing_2.jpg" alt="climbing 2" class="zoomable">
+                <img src="images/activities/rope/climbing_3.jpg" alt="climbing 3" class="zoomable">
+                <img src="images/activities/rope/pole_climb_1.jpg" alt="pole climb" class="zoomable">
+                <img src="images/activities/rope/pole_climb_2.jpg" alt="pole climb 2" class="zoomable">
+            </div>
+        </section>
+
+        <section class="description">
+            <h2>Rope Based Activities</h2>
+            <p>All rope-based activities take place on site with full safety equipment provided.</p>
+            <hr>
+
+            <h2>Climbing</h2>
+            <p>Scale the highs of one of the local quarry slabs.</p>
+            <p><strong>Max group size:</strong> 8</p>
+            <p><strong>Ages:</strong> 8+</p>
+            <hr>
+
+            <h2>Abseiling</h2>
+            <p>Take the scary step and abseil from the top of one of the local quarry slabs.</p>
+            <p><strong>Max group size:</strong> 8</p>
+            <p><strong>Ages:</strong> 8+</p>
+            <hr>
+
+            <h2>Pole Climb</h2>
+            <p>Ever wondered how telephone engineers get to the top of the telephone poles?</p>
+            <p><strong>Group size:</strong> 8</p>
+            <p><strong>Ages:</strong> 8+</p>
+        </section>
+
+        <aside class="comments">
+            <h3>Comments</h3>
+            <hr>
+            <p>‘I was really scared about the abseiling but the instructor Mike was really encouraging and helped me do it, thanks Mike’ − Sophie, aged 10</p>
+        </aside>
+
+        <footer>
+            <div class="socials">
+                <a href="https://www.facebook.com/" target="_blank">
+                    <img src="images/socialmedia/facebook.webp" alt="Visit our Facebook page">
+                </a>
+                <a href="https://www.instagram.com/" target="_blank">
+                    <img src="images/socialmedia/instagram.webp" alt="Visit our Instagram profile">
+                </a>
+                <a href="https://www.youtube.com/" target="_blank">
+                    <img src="images/socialmedia/youtube.webp" alt="Visit our YouTube channel">
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank">
+                    <img src="images/socialmedia/tiktok.webp" alt="Visit our TikTok page">
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        /* Date & time */
+        function updateDateTimeEnglish() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Europe/London',
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('dateTimeDisplay').textContent =
+                now.toLocaleString('en-GB', options);
+        }
+
+        updateDateTimeEnglish();
+        setInterval(updateDateTimeEnglish, 1000);
+
+        /* Mobile menu toggle — ОДИН раз */
+        const menuToggle = document.getElementById("menuToggle");
+        const nav = document.querySelector("nav");
+
+        menuToggle.addEventListener("click", function () {
+            nav.classList.toggle("open");
+        });
+    </script>
+
+</body>
+</html>
+

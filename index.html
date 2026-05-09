@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lochquarry Outdoor Centre</title>
+    <link rel="stylesheet" href="styles/mystyle.css">
+    <link rel="stylesheet" href="styles/sydeNav.css">
+</head>
+
+<body>
+
+    <!-- Burger button (mobile) — ОДИН раз -->
+    <button id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav>
+        <ul>
+            <li><a href="ground.html">Ground</a></li>
+            <li><a href="water.html">Water</a></li>
+            <li><a href="rope.html">Rope</a></li>
+            <li><a href="about.html">About Us</a></li>
+
+            <li>
+                <form id="searchForm" action="https://www.google.com/search" method="GET" target="_blank">
+                    <input type="text" id="searchInput" name="q" placeholder="Enter your query..." required aria-label="Search query">
+                    <button type="submit" aria-label="Search Google">🔎 Search</button>
+                </form>
+            </li>
+
+            <li><span id="dateTimeDisplay"></span></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Lochquarry Logo">
+            </div>
+
+            <section class="description">
+                <h1>Welcome to Lochquarry Outdoor Centre!</h1>
+            </section>
+        </header>
+
+        <section class="gallery">
+            <h2>Nature Gallery</h2>
+
+            <img src="images/nature/nature_1.jpg" alt="photo 1" class="thumbnail" data-full="images/nature/nature_1.jpg">
+            <img src="images/nature/nature_2.jpg" alt="photo 2" class="thumbnail" data-full="images/nature/nature_2.jpg">
+            <img src="images/nature/nature_3.jpg" alt="photo 3" class="thumbnail" data-full="images/nature/nature_3.jpg">
+        </section>
+
+        <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+            <span class="close" aria-label="Close image viewer" role="button" tabindex="0">&times;</span>
+            <img id="lightbox-img"
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                 alt="Full-size image"
+                 loading="lazy"
+                 decoding="async">
+        </div>
+
+        <section class="description">
+            <h2>About Our Activities</h2>
+            <p>Lochquarry Outdoor Centre provides outdoor activities for young people aged 6–18.</p>
+            <p>The activities that the centre offers can be split into three main categories: land-based, water-based and rope-based.</p>
+        </section>
+
+        <aside class="comments">
+            <h3>Comments</h3>
+            <hr>
+            <p>‘We had a great time and loved all the different activities that we did’ − 8th Gourock Guides</p>
+            <hr>
+            <p>I would definitely come back - Kelly, aged 9</p>
+            <hr>
+            <p>‘Five stars, it was great’ − Joe, aged 14</p>
+            <hr>
+            <p>‘The kids had a ball and didn’t want to leave’ − Mr Evans, PE teacher</p>
+        </aside>
+
+        <footer>
+            <div class="socials">
+                <a href="https://www.facebook.com/" target="_blank">
+                    <img src="images/socialmedia/facebook.webp" alt="Visit our Facebook page">
+                </a>
+                <a href="https://www.instagram.com/" target="_blank">
+                    <img src="images/socialmedia/instagram.webp" alt="Visit our Instagram profile">
+                </a>
+                <a href="https://www.youtube.com/" target="_blank">
+                    <img src="images/socialmedia/youtube.webp" alt="Visit our YouTube channel">
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank">
+                    <img src="images/socialmedia/tiktok.webp" alt="Visit our TikTok page">
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        /* Date & time */
+        function updateDateTimeEnglish() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Europe/London',
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('dateTimeDisplay').textContent =
+                now.toLocaleString('en-GB', options);
+        }
+
+        updateDateTimeEnglish();
+        setInterval(updateDateTimeEnglish, 1000);
+
+        /* Lightbox */
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox .close');
+
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                const fullImgSrc = thumbnail.getAttribute('data-full');
+                lightboxImg.src = fullImgSrc;
+                lightbox.style.display = 'flex';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+            lightboxImg.src = "";
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+                lightbox.style.display = 'none';
+                lightboxImg.src = "";
+            }
+        });
+
+        /* Mobile menu toggle — ОДИН раз */
+        const menuToggle = document.getElementById("menuToggle");
+        const nav = document.querySelector("nav");
+
+        menuToggle.addEventListener("click", function () {
+            nav.classList.toggle("open");
+        });
+    </script>
+
+</body>
+</html>

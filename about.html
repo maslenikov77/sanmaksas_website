@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lochquarry Outdoor Centre</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/mystyle.css">
+    <link rel="stylesheet" href="styles/sydeNav.css">
+</head>
+
+<body>
+
+    <!-- Burger button (mobile) -->
+    <button id="menuToggle" aria-label="Open menu">☰</button>
+
+    <!-- Intro Screen -->
+    <div id="introScreen">
+        <div id="introBox" role="dialog" aria-labelledby="introTitle">
+            <h2 id="introTitle" style="color: #045d56;">Welcome to Lochquarry Outdoor Centre</h2>
+            <p>Please enter your name to continue:</p>
+            <input type="text" id="nameInput" placeholder="Your name..." aria-label="Your name">
+            <button id="startBtn" type="button" aria-label="Start browsing site">Enter</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ground.html">Ground</a></li>
+            <li><a href="water.html">Water</a></li>
+            <li><a href="rope.html">Rope</a></li>
+
+            <li>
+                <form id="searchForm" action="https://www.google.com/search" method="GET" target="_blank">
+                    <input type="text" id="searchInput" name="q" placeholder="Enter your query..." required>
+                    <button type="submit">🔎 Search</button>
+                </form>
+            </li>
+
+            <li><span id="dateTimeDisplay"></span></li>
+
+            <li>
+                <a href="https://www.visitscotland.com/" target="_blank" style="color: #00ffc3; font-weight: normal;">
+                    Visit Scotland →
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Greeting (centered banner) -->
+        <h2 id="personalGreeting"></h2>
+
+        <header>
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Lochquarry Logo">
+            </div>
+        </header>
+
+        <section class="description">
+            <hr>
+            <h1>Site Information</h1>
+
+            <p>Lochquarry Outdoor Centre is set in acres of land in the heart of the majestic Argyll hills.</p>
+            <p>On our doorstep is not only magnificent scenery, but also a breath-taking selection of outdoor and adventurous activities.</p>
+            <p>With activities designed to meet the needs of all ages and experiences of young people, Lochquarry truly brings adventure to everyone.</p>
+            <p>Each activity is run under the instruction of one of our highly trained staff and all safety equipment is provided.</p>
+
+            <p>Let’s meet some of the Lochquarry staff:</p>
+            <hr>
+
+            <div class="staff-member">
+                <img src="images/staff/claire_jack.jpg" alt="Claire Jack" class="staff-photo">
+                <div class="staff-info">
+                    <h2>Claire Jack</h2>
+                    <p><strong>Position:</strong> Centre Manager</p>
+                    <p><strong>Responsible for:</strong> The overall running of the centre and all of its activities</p>
+                    <p><strong>Favourite Activity:</strong> Pole climb</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="staff-member">
+                <img src="images/staff/robbie_elliot.jpg" alt="Robbie Elliot" class="staff-photo">
+                <div class="staff-info">
+                    <h2>Robbie Elliot</h2>
+                    <p><strong>Position:</strong> Senior Instructor (Land)</p>
+                    <p><strong>Responsible for:</strong> Overseeing all of the land based activities</p>
+                    <p><strong>Favourite Activity:</strong> Hillwalking in the beautiful Scottish highlands</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="staff-member">
+                <img src="images/staff/marion_hunter.jpg" alt="Marion Hunter" class="staff-photo">
+                <div class="staff-info">
+                    <h2>Marion Hunter</h2>
+                    <p><strong>Position:</strong> Centre Administrator</p>
+                    <p><strong>Responsible for:</strong> Making bookings and arranging activity slots for groups</p>
+                    <p><strong>Favourite Activity:</strong> Making sure everyone has a great time when they visit Lochquarry</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <p>Our activities are very popular with youth groups including Scouts and Guides.</p>
+            <p>To book your next adventure at Lochquarry, please phone <strong>01475 229 8311</strong>.</p>
+        </section>
+
+        <aside class="comments">
+            <h3>Comments</h3>
+            <hr>
+            <p>‘I was really scared about the abseiling but the instructor Mike was really encouraging and helped me do it, thanks Mike’ − Sophie, aged 10</p>
+        </aside>
+
+        <footer>
+            <div class="socials">
+                <a href="https://www.facebook.com/" target="_blank">
+                    <img src="images/socialmedia/facebook.webp" alt="Visit our Facebook page">
+                </a>
+                <a href="https://www.instagram.com/" target="_blank">
+                    <img src="images/socialmedia/instagram.webp" alt="Visit our Instagram profile">
+                </a>
+                <a href="https://www.youtube.com/" target="_blank">
+                    <img src="images/socialmedia/youtube.webp" alt=" Visit our YouTube channel">
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank">
+                    <img src="images/socialmedia/tiktok.webp" alt="Visit our TikTok page">
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- SCRIPT -->
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const introScreen = document.getElementById("introScreen");
+    const nameInput = document.getElementById("nameInput");
+    const startBtn = document.getElementById("startBtn");
+    const mainContent = document.querySelector("main");
+    const nav = document.querySelector("nav");
+    const greeting = document.getElementById("personalGreeting");
+    const dateTimeElement = document.getElementById("dateTimeDisplay");
+    const menuToggle = document.getElementById("menuToggle");
+
+    /* Hide content until name is entered */
+    introScreen.style.display = "flex";
+    mainContent.style.display = "none";
+    nav.style.display = "none";
+
+    /* Start button */
+    startBtn.addEventListener("click", function () {
+        const name = nameInput.value.trim();
+
+        if (name !== "") {
+            introScreen.style.display = "none";
+            nav.style.display = "block";
+            mainContent.style.display = "block";
+
+            /* CENTERED GREETING WITH EMOJI */
+            greeting.textContent = `👋 Hello, ${name}! Welcome to Lochquarry Outdoor Centre!`;
+
+        } else {
+            alert("Please enter your name to continue.");
+        }
+    });
+
+    /* Mobile menu toggle */
+    menuToggle.addEventListener("click", function () {
+        nav.classList.toggle("open");
+    });
+
+    /* Date & time updater */
+    function updateDateTimeEnglish() {
+        const now = new Date();
+        const options = {
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        };
+        dateTimeElement.textContent = now.toLocaleString('en-GB', options);
+    }
+
+    updateDateTimeEnglish();
+    setInterval(updateDateTimeEnglish, 1000);
+
+});
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
